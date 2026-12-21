@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Notes</title>
+<link rel="stylesheet" href="style.css">
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#006654"/><path d="M8 18v5m6-11v16m6-21v26m6-19v12m6-9v6" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>Voice Notes</header>
+<main>
+<div class="route">Arabic <span>→</span> English</div>
+<h1>Translate a voice note</h1>
+<p>Start listening, then play one note at normal speed in WhatsApp Web. Stop when it ends.</p>
+<details id="settings" open>
+<summary id="keyTitle">Set up Groq</summary>
+<small>Use your own <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Groq API key</a>. It stays in this Chrome session until removed or Chrome restarts.</small>
+<form id="keyForm">
+<input type="password" id="key" aria-label="Groq API key" placeholder="Groq API key" autocomplete="off" spellcheck="false" required>
+<div class="row"><button id="save">Save key</button><button type="button" class="plain" id="remove" hidden>Remove</button></div>
+</form></details>
+<p class="notice">Stopping a recording or choosing a file sends its audio to Groq for translation. Your account limits and charges apply.</p>
+<section id="capture">
+<div id="timer">00:00</div>
+<button id="listen" disabled>Start listening</button>
+<button hidden id="cancel" class="plain">Cancel</button>
+<small id="hint">Captures all sound from the WhatsApp tab. Stop within 5 minutes.</small>
+<p role="status" id="status"></p>
+</section>
+<label id="drop">Choose or drop audio to translate<input id="file" disabled type="file" accept="audio/*,.opus,.ogg,.webm,.m4a"></label>
+<section id="result" hidden>
+<div class="row">English <button id="clear" class="plain">Clear</button></div>
+<p id="english"></p>
+<button id="copy">Copy translation</button>
+</section>
+<footer>Groq · Whisper Large V3<br>Translations can be wrong, especially for dialects or noisy audio. Check important details.</footer>
+</main>
+<script type="module" src="panel.js"></script>
+</html>

@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#16352f;font:15px/1.5 system-ui,sans-serif}
+header,.row{display:flex;align-items:center;gap:12px;font-weight:650}
+header{padding:16px 20px;background:white;border-bottom:1px solid #dde5df;font-size:18px}
+svg{width:36px}
+main{max-width:490px;margin:auto;padding:24px 18px}
+.route{color:#006654;font-size:14px;font-weight:650}
+span{padding:0 7px}
+h1{font-size:24px;line-height:1.2;letter-spacing:-.8px;margin:8px 0}
+p{margin:10px 0 18px;color:#4c645e}
+section{background:white;border:1px solid #dce6df;padding:18px;border-radius:18px}
+#capture{text-align:center}
+#timer{font:500 34px/1.4 monospace;margin-bottom:12px}
+.live #timer{color:#b22b34}
+.live #listen{background:#b22b34}
+button,label{display:block;cursor:pointer;font:600 14px system-ui;border:0;border-radius:12px;padding:13px;width:100%;text-align:center}
+button{background:#006654;color:white}
+button:hover,label:hover{filter:brightness(.92)}
+button:disabled,.busy label{opacity:.55;cursor:wait}
+.plain{color:#006654;background:transparent;padding:10px}
+small,footer{display:block;color:#59706a;font-size:12px;margin-top:14px}
+label{position:relative;color:#006654;border:1px dashed #86ada5;background:#eaf4ef;margin:14px 0}
+label:focus-within{outline:2px solid}
+#file{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.row{justify-content:space-between;color:#006654}
+.row button{width:auto;padding:4px}
+#english{font-size:17px;color:#16352f;overflow-wrap:anywhere;white-space:pre-wrap}
+#status{font-size:14px;font-weight:550}
+.error{color:#a12a24}
+[hidden]{display:none}
+#status:empty{display:none}
+#status{margin:12px 0 0;overflow-wrap:anywhere}
+.busy:not(.live) #timer{display:none}
+.busy:not(.live) #listen::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;vertical-align:middle;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.busy:not(.live) #listen::before{animation:none}}
+details{background:#e4efeb;padding:12px 15px;border-radius:14px}
+summary,a{cursor:pointer;color:#006654;font-weight:600}
+#key{width:100%;padding:10px;border:1px solid #86ada5;border-radius:8px;margin:12px 0;font:inherit}
+#keyForm button{width:auto;padding:9px 16px}
+.notice{font-size:13px;margin:12px 0}
+#drop:has(:disabled){opacity:.55}

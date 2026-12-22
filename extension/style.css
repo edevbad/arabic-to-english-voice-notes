@@ -66,3 +66,8 @@ audio{width:100%;margin:12px 0}
 #micRoute.ready{color:#006654;background:#e4efeb;border-radius:8px;padding:10px}
 #playMic:disabled{cursor:default}
 #switchMic{margin:10px 0}
+#transcript,#expected{font-size:18px;line-height:1.7;overflow-wrap:anywhere}
+#transcript{margin-top:8px}
+#expected{margin:4px 0;color:#16352f}
+#checkBox{padding-bottom:14px;border-bottom:1px solid #e4efeb;margin-bottom:14px}
+#checkBox small{margin-top:0}

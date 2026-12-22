@@ -18,7 +18,7 @@
 <div class="route">Arabic <span>→</span> English</div>
 <h1>Translate a voice note</h1>
 <p>Start listening, then play one note at normal speed in WhatsApp Web. Stop when it ends.</p>
-<p class="notice">Stopping a recording or choosing a file sends its audio to Groq for translation. Your account limits and charges apply.</p>
+<p class="notice">Stopping a recording or choosing a file sends the audio to Groq for Arabic transcription, then the transcript for English translation. Your account limits and charges apply.</p>
 <section id="capture">
 <div id="timer">00:00</div>
 <button id="listen" disabled>Start listening</button>
@@ -28,11 +28,21 @@
 </section>
 <label id="drop">Choose or drop audio to translate<input id="file" disabled type="file" accept="audio/*,.opus,.ogg,.webm,.m4a"></label>
 <section id="result" hidden>
-<div class="row">English <button id="clear" class="plain">Clear</button></div>
+<div class="row">Arabic transcript <button id="clear" class="plain">Clear</button></div>
+<div id="comparison" hidden>
+<small>Text sent to the voice generator</small>
+<p id="expected" lang="ar" dir="rtl"></p>
+<p class="notice" id="match"></p>
+</div>
+<textarea aria-label="Arabic transcript" id="transcript" dir="rtl" lang="ar" rows="3"></textarea>
+<button class="plain" id="retry">Translate edited transcript</button>
+<div id="translated" hidden>
+<div class="row">English</div>
 <p id="english"></p>
 <button id="copy">Copy translation</button>
+</div>
 </section>
-<footer>Groq · Whisper Large V3<br>Translations can be wrong, especially for dialects or noisy audio. Check important details.</footer>
+<footer>Groq · Whisper Large V3 + GPT-OSS 120B<br>Translations can be wrong, especially for dialects or noisy audio. Check important details.</footer>
 </div>
 <div id="reply" hidden>
 <h1>Voice reply</h1>
@@ -55,6 +65,10 @@
 <section id="preview" hidden>
 <div class="row">Preview<button class="plain" id="discard">Discard audio</button></div>
 <audio controls id="player"></audio>
+<div id="checkBox">
+<button id="checkVoice" class="plain">Check spoken Arabic</button>
+<small>Send this preview to Groq for transcription and English translation. Uses two requests and replaces the last translation.</small>
+</div>
 <div id="micControls">
 <button id="connectMic">Connect Voice Notes Mic</button>
 <small id="micHelp">Ubuntu · Uses the local PipeWire helper in this browser.</small>

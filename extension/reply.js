@@ -23,9 +23,17 @@ function refresh() {
   $('count').textContent = length + ' / 200'
   $('count').classList.toggle('error', length > 200)
   $('arabic').disabled = busy || !length || !$('free').checked
+  $('checkBox').hidden = language.value !== 'ar'
+  $('checkVoice').disabled = busy || !audio || !$('free').checked
   $('generate').disabled = $('arabic').disabled || length > 200
   $('generate').textContent = audio ? 'Regenerate voice' : 'Generate voice'
   $('stopReply').hidden = !controller
+}
+
+$('checkVoice').onclick = () => {
+  if (!audio || !$('free').checked || language.value !== 'ar') return
+  $('incoming').click()
+  document.dispatchEvent(new CustomEvent('checkVoice', { detail: { audio, expected: draft.value.trim() } }))
 }
 
 $('connectMic').onclick = connectMic

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { wav, translateAudio } from '../extension/translate.js'
+import { wav, transcribeArabic } from '../extension/translate.js'
 import { trim, rate, limit, decode } from '../extension/audio.js'
 
 test('keeps a quarter second around speech and preserves quiet gaps', () => {
@@ -30,12 +30,15 @@ test('encodes mono 16 kHz PCM with clipping', async () => {
 test('posts only the formatted recording to Groq with a user key', async () => {
   const { signal } = new AbortController()
   let sent
-  const answer = await translateAudio(new Float32Array(rate), ' example ', signal, async (url, options) => {
+  const answer = await transcribeArabic(new Float32Array(rate), ' example ', signal, async (url, options) => {
     sent = { url, ...options }
-    return Response.json({ text: ' Hello ' })
+    return Response.json({ text: ' أريد استرجاع المبلغ. ما عجبتني الأحذية. ' })
   })
-  assert.equal(answer, 'Hello')
-  assert.equal(sent.url, 'https://api.groq.com/openai/v1/audio/translations')
+  assert.equal(answer, 'أريد استرجاع المبلغ. ما عجبتني الأحذية.')
+  assert.equal(sent.body.get('language'), 'ar')
+  assert.equal(sent.body.get('temperature'), '0')
+  assert.equal(sent.body.has('prompt'), false)
+  assert.equal(sent.url, 'https://api.groq.com/openai/v1/audio/transcriptions')
   assert.equal(sent.headers.Authorization, 'Bearer example')
   assert.equal(sent.body.get('model'), 'whisper-large-v3')
   assert.equal(sent.body.get('file').name, 'voice-note.wav')
@@ -47,7 +50,7 @@ test('posts only the formatted recording to Groq with a user key', async () => {
 test('handles missing credentials, rejection, limits and empty results', async () => {
   const { signal } = new AbortController()
   let calls = 0
-  const translate = (key, status) => translateAudio(new Float32Array(rate), key, signal, async () => {
+  const translate = (key, status) => transcribeArabic(new Float32Array(rate), key, signal, async () => {
     calls++
     return Response.json({}, { status })
   })
@@ -55,5 +58,5 @@ test('handles missing credentials, rejection, limits and empty results', async (
   assert.equal(calls, 0)
   await assert.rejects(translate('example', 401), /rejected/)
   await assert.rejects(translate('example', 429), /limit/)
-  await assert.rejects(translate('example', 200), /No translation/)
+  await assert.rejects(translate('example', 200), /No transcript/)
 })

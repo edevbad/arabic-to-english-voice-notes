@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { speak, translateReply } from '../extension/speech.js'
+import { speak, translateReply, translateTranscript } from '../extension/speech.js'
 import { wav } from '../extension/translate.js'
 
 const options = { key: 'test', free: true }
@@ -62,4 +62,24 @@ test('other 400 errors show the provider reason and redact the key', async () =>
   await assert.rejects(speak('Hello', 'en', 'troy', { ...options, request }), {
     message: 'Groq (HTTP 400) Invalid voice [redacted]'
   })
+})
+
+test('English translation receives the full refund transcript without the draft', async () => {
+  const transcript = 'أريد استرجاع المبلغ. ما عجبتني الأحذية.'
+  const english = "I want a refund. I didn't like the shoes."
+  const request = async (url, init) => {
+    const body = JSON.parse(init.body)
+    assert.equal(body.model, 'openai/gpt-oss-120b')
+    assert.equal(body.temperature, 0)
+    assert.deepEqual(body.messages.slice(1), [{ role: 'user', content: transcript }])
+    assert.match(body.messages[0].content, /English/)
+    return Response.json({ choices: [{ message: { content: english } }] })
+  }
+  assert.equal(await translateTranscript(transcript, { key: 'mock', request }), english)
+})
+
+test('empty or cancelled transcription never starts a translation request', async () => {
+  const opts = { key: 'mock', request: () => assert.fail('Unexpected request') }
+  await assert.rejects(translateTranscript(' ', opts), /transcript/)
+  await assert.rejects(translateTranscript('أحذية', { ...opts, signal: AbortSignal.abort() }), { name: 'AbortError' })
 })

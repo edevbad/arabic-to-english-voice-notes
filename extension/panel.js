@@ -1,7 +1,8 @@
 import './reply.js'
 import { decode, limit } from './audio.js'
 
-import { translateAudio } from './translate.js'
+import { translateTranscript } from './speech.js'
+import { transcribeArabic } from './translate.js'
 
 const $ = id => document.getElementById(id)
 const listen = $('listen')
@@ -44,7 +45,8 @@ function message(text, error = false) {
 function setBusy(value) {
   busy = value
   document.body.classList.toggle('busy', value)
-  $('outgoing').disabled = value
+  $('outgoing').disabled = $('clear').disabled = $('transcript').disabled = value
+  $('retry').disabled = value || !hasKey || !$('transcript').value.trim()
   listen.disabled = $('file').disabled = value || !hasKey
   $('key').disabled = $('save').disabled = $('remove').disabled = value
   if (!value) {
@@ -57,15 +59,24 @@ function fail(error) {
   message(error.message, true)
   setBusy(false)
 }
-function clearResult() {
-  $('english').textContent = ''
-  $('result').hidden = true
+function clearEnglish() {
+  $('translated').hidden = true
   $('copy').textContent = 'Copy translation'
+  $('english').textContent = ''
+}
+
+function clearResult() {
+  clearEnglish()
+  $('comparison').hidden = true
+  $('expected').textContent = $('match').textContent = $('transcript').value = ''
+  $('result').hidden = true
   message('')
 }
-async function translate(blob) {
+async function translate(blob, expected) {
+  if (busy) return
+  if (blob) clearResult()
+  else clearEnglish()
   setBusy(true)
-  clearResult()
   $('hint').hidden = true
   listen.textContent = 'Translating…'
   message('Reading audio…')
@@ -73,14 +84,30 @@ async function translate(blob) {
   $('cancel').hidden = false
   const timer = setTimeout(() => request.abort('timeout'), 120000)
   try {
-    const samples = await decode(blob)
     const { groqKey } = await chrome.storage.session.get('groqKey')
     request.signal.throwIfAborted()
-    message('Translating with Groq…')
-    const text = await translateAudio(samples, groqKey, request.signal)
+    if (blob) {
+      const samples = await decode(blob)
+      request.signal.throwIfAborted()
+      message('Transcribing Arabic…')
+      const transcript = await transcribeArabic(samples, groqKey, request.signal)
+      request.signal.throwIfAborted()
+      $('transcript').value = transcript
+      $('result').hidden = false
+      if (expected) {
+        $('comparison').hidden = false
+        $('expected').textContent = expected
+        const normalize = text => text.replace(/[\p{P}\p{M}ـ]/gu, '').replace(/\s+/g, ' ').trim()
+        $('match').textContent = normalize(expected) === normalize(transcript)
+          ? 'The wording matches after ignoring punctuation and vowel marks. Check the meaning below.'
+          : 'The transcript differs from the draft. Listen to the preview before sending.'
+      }
+    }
+    message('Translating the transcript into English…')
+    const text = await translateTranscript($('transcript').value, { key: groqKey, signal: request.signal })
     request.signal.throwIfAborted()
     $('english').textContent = text
-    $('result').hidden = false
+    $('translated').hidden = false
     message('')
     $('result').scrollIntoView({ block: 'nearest' })
   } catch (error) {
@@ -178,6 +205,13 @@ $('file').onchange = event => {
   event.target.value = ''
   if (file && !busy) translate(file)
 }
+document.addEventListener('checkVoice', event => translate(event.detail.audio, event.detail.expected))
+$('transcript').oninput = () => {
+  clearEnglish()
+  $('comparison').hidden = true
+  $('retry').disabled = busy || !hasKey || !$('transcript').value.trim()
+}
+$('retry').onclick = () => translate()
 $('clear').onclick = clearResult
 $('copy').onclick = async () => {
   try {

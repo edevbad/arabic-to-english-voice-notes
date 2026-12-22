@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Voice Notes • Arabic to English",
-  "version": "1.4.3",
+  "version": "1.5.0",
   "minimum_chrome_version": "116",
   "description": "Translate Arabic voice notes and create Saudi Arabic or English audio replies with Groq for WhatsApp Web.",
   "permissions": ["activeTab", "scripting", "sidePanel", "tabCapture", "nativeMessaging", "storage"],

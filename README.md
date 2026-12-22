@@ -1,6 +1,6 @@
 # Voice Notes — Arabic to English
 
-Translate Arabic voice notes from WhatsApp Web in a Brave or Chrome side panel using [Groq's audio translation API](https://console.groq.com/docs/speech-to-text) and Whisper Large V3. Each user supplies their own Groq API key. No model download, build, or backend server is needed. Same-browser voice notes use an optional local PipeWire helper on Linux.
+Translate Arabic voice notes from WhatsApp Web in a Brave or Chrome side panel using [Groq's transcription API](https://console.groq.com/docs/speech-to-text) and Whisper Large V3. Each user supplies their own Groq API key. No model download, build, or backend server is needed. Same-browser voice notes use an optional local PipeWire helper on Linux.
 
 ## Install and connect
 
@@ -12,7 +12,7 @@ Translate Arabic voice notes from WhatsApp Web in a Brave or Chrome side panel u
 
 ## Translate
 
-Click **Start listening**, wait for the listening message, and play one voice note at normal speed. Click **Stop and translate** before five minutes elapse. The English text appears in the panel. You can copy or clear it.
+Click **Start listening**, wait for the listening message, and play one voice note at normal speed. Click **Stop and translate** before five minutes elapse. Groq Whisper Large V3 transcribes the audio with Arabic specified as the input language. A second request sends the transcript to Groq GPT-OSS 120B for English translation. Both requests count against your account limits. You can edit the Arabic transcript and translate it again without uploading audio again.
 
 Alternatively, choose or drop a downloaded note to translate it immediately. Use a Chrome-decodable audio file such as Ogg Opus under 32 MB and five minutes.
 
@@ -21,6 +21,8 @@ Alternatively, choose or drop a downloaded note to translate it immediately. Use
 1. Confirm the saved key belongs to a [Groq Free plan](https://console.groq.com/docs/rate-limits). The extension cannot check your billing plan. Paid keys may incur charges. No paid fallback is used.
 2. Choose **Voice reply**, type a message and check the Free plan box. For English speech, choose English. For Saudi Arabic, type Arabic or click **Translate to Saudi Arabic** and review the editable draft. Restore the original if needed.
 3. Select a voice and **Generate voice**. Each speech request supports up to 200 characters. Preview the result and check pronunciation and meaning. Editing the draft or changing voices clears the preview.
+For an Arabic preview, **Check spoken Arabic** transcribes the generated Ogg and translates it back to English using two additional Groq requests. The panel compares the transcript to your draft locally. Differences can be caused by pronunciation, speech recognition or spelling. A match does not guarantee an accurate English translation. Return to **Voice reply** to keep using the same audio.
+
 4. Open the recipient’s chat and choose **Attach as audio file**. Verify the attachment and recipient before pressing Send. If needed, download the Ogg file and attach it manually.
 
 ### Native voice notes in the same browser window on Ubuntu
@@ -39,7 +41,7 @@ To uninstall the helper, disconnect it and remove its `local.voice_notes.microph
 
 If Groq requests voice terms, the organization admin for the saved key must review and accept them separately for [Saudi Arabic](https://console.groq.com/playground?model=canopylabs%2Forpheus-arabic-saudi) and [English](https://console.groq.com/playground?model=canopylabs%2Forpheus-v1-english) as needed. Then retry **Generate voice** with the same draft.
 
-Translation sends the draft to Groq GPT-OSS 20B. Speech sends the reviewed text to Groq Orpheus. Chrome converts the returned WAV to mono Ogg Opus locally for preview, attachment and download. The scripting permission lets the attachment button simulate pasting the Ogg file into the active WhatsApp Web composer. WhatsApp may ignore synthetic paste events. No clipboard contents are read or overwritten.
+Translation sends the draft to Groq GPT-OSS 120B. Speech sends the reviewed text to Groq Orpheus. Chrome converts the returned WAV to mono Ogg Opus locally for preview, attachment and download. The scripting permission lets the attachment button simulate pasting the Ogg file into the active WhatsApp Web composer. WhatsApp may ignore synthetic paste events. No clipboard contents are read or overwritten.
 
 ## Privacy and limits
 

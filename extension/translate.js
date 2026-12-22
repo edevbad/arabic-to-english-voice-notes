@@ -26,15 +26,17 @@ export function wav(samples) {
   return new Blob([buffer], { type: 'audio/wav' })
 }
 
-export async function translateAudio(samples, key, signal, request = fetch) {
+export async function transcribeArabic(samples, key, signal, request = fetch) {
   if (!key?.trim()) throw Error('Enter your Groq API key first.')
   const body = new FormData()
   body.append('model', 'whisper-large-v3')
   body.append('response_format', 'json')
+  body.append('language', 'ar')
+  body.append('temperature', '0')
   body.append('file', wav(samples), 'voice-note.wav')
   let response
   try {
-    response = await request('https://api.groq.com/openai/v1/audio/translations', {
+    response = await request('https://api.groq.com/openai/v1/audio/transcriptions', {
       method: 'POST', headers: { Authorization: 'Bearer ' + key.trim() },
       body, signal, redirect: 'error', credentials: 'omit'
     })
@@ -49,9 +51,10 @@ export async function translateAudio(samples, key, signal, request = fetch) {
       413: 'This note is too large for Groq. Try a shorter recording.',
       429: 'Groq usage limit reached. Wait or check your account limits.'
     }
-    throw Error(errors[response.status] || 'Groq could not translate this note (HTTP ' + response.status + ').')
+    throw Error(errors[response.status] || 'Groq could not transcribe this note (HTTP ' + response.status + ').')
   }
   const result = await response.json().catch(() => null)
-  if (typeof result?.text !== 'string' || !result.text.trim()) throw Error('No translation returned. Try a clearer recording.')
+  if (typeof result?.text !== 'string' || !result.text.trim()) throw Error('No transcript returned. Try a clearer recording.')
+  if (!/\p{Script=Arabic}/u.test(result.text)) throw Error('No Arabic recognized. Check the recording and try again.')
   return result.text.trim()
 }

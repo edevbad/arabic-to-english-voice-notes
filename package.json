@@ -2,5 +2,5 @@
   "name": "voice-note-english",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node test/audio.test.js" }
+  "scripts": { "test": "node --test" }
 }

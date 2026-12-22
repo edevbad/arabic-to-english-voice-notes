@@ -6,9 +6,7 @@
 <link rel="stylesheet" href="style.css">
 <header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#006654"/><path d="M8 18v5m6-11v16m6-21v26m6-19v12m6-9v6" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>Voice Notes</header>
 <main>
-<div class="route">Arabic <span>→</span> English</div>
-<h1>Translate a voice note</h1>
-<p>Start listening, then play one note at normal speed in WhatsApp Web. Stop when it ends.</p>
+<nav><button id="incoming" aria-pressed="true">Translate</button><button id="outgoing" aria-pressed="false">Voice reply</button></nav>
 <details id="settings" open>
 <summary id="keyTitle">Set up Groq</summary>
 <small>Use your own <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Groq API key</a>. It stays in this Chrome session until removed or Chrome restarts.</small>
@@ -16,6 +14,10 @@
 <input type="password" id="key" aria-label="Groq API key" placeholder="Groq API key" autocomplete="off" spellcheck="false" required>
 <div class="row"><button id="save">Save key</button><button type="button" class="plain" id="remove" hidden>Remove</button></div>
 </form></details>
+<div id="receive">
+<div class="route">Arabic <span>→</span> English</div>
+<h1>Translate a voice note</h1>
+<p>Start listening, then play one note at normal speed in WhatsApp Web. Stop when it ends.</p>
 <p class="notice">Stopping a recording or choosing a file sends its audio to Groq for translation. Your account limits and charges apply.</p>
 <section id="capture">
 <div id="timer">00:00</div>
@@ -31,6 +33,43 @@
 <button id="copy">Copy translation</button>
 </section>
 <footer>Groq · Whisper Large V3<br>Translations can be wrong, especially for dialects or noisy audio. Check important details.</footer>
+</div>
+<div id="reply" hidden>
+<h1>Voice reply</h1>
+<p>Write what you want to say, or translate an English draft before generating speech.</p>
+<section>
+<label for="draft">Your message</label>
+<textarea id="draft" rows="4" dir="auto" placeholder="Type in English or Arabic…"></textarea>
+<div class="row"><button class="plain" id="arabic">Translate to Saudi Arabic</button><output id="count">0 / 200</output></div>
+<button class="plain" id="undo" hidden>Restore original draft</button>
+<div class="choices">
+<div><label for="language">Speak in</label><select id="language"><option value="ar">Saudi Arabic</option><option value="en">English</option></select></div>
+<div><label for="voice">Voice</label><select id="voice"></select></div>
+</div>
+<p class="notice">Translation and speech send your text to Groq. Check your <a href="https://console.groq.com/settings/organization/limits" target="_blank" rel="noreferrer">plan and limits</a>. Paid keys can incur charges.</p>
+<label class="confirm"><input type="checkbox" id="free"> I’m using a Groq Free plan key</label>
+<button id="generate">Generate voice</button>
+<button hidden class="plain" id="stopReply">Cancel</button>
+<p role="status" id="feedback"></p>
+</section>
+<section id="preview" hidden>
+<div class="row">Preview<button class="plain" id="discard">Discard audio</button></div>
+<audio controls id="player"></audio>
+<div id="micControls">
+<button id="connectMic">Connect Voice Notes Mic</button>
+<small id="micHelp">Ubuntu · Uses the local PipeWire helper in this browser.</small>
+<button id="micSettings" class="plain" hidden>Open microphone settings</button>
+<p id="micRoute" role="status" hidden></p>
+<button id="switchMic" hidden>Switch recording to Voice Notes Mic</button>
+<button id="playMic" hidden disabled>Play reply into microphone</button>
+<p id="micStatus" role="status"></p>
+</div>
+<button id="attach" class="plain">Attach as audio file</button>
+<small>Check the recipient and press Send in WhatsApp. If no attachment appears, <a id="download" download="voice-reply.ogg">download the Ogg file</a> and attach it manually.</small>
+</section>
+<button id="disconnectMic" hidden class="plain">Disconnect Voice Notes Mic</button>
+<footer>Groq · Orpheus · AI-generated speech<br>Check names, numbers and pronunciation before sending.</footer>
+</div>
 </main>
 <script type="module" src="panel.js"></script>
 </html>

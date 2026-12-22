@@ -1,3 +1,4 @@
+import './reply.js'
 import { decode, limit } from './audio.js'
 
 import { translateAudio } from './translate.js'
@@ -43,6 +44,7 @@ function message(text, error = false) {
 function setBusy(value) {
   busy = value
   document.body.classList.toggle('busy', value)
+  $('outgoing').disabled = value
   listen.disabled = $('file').disabled = value || !hasKey
   $('key').disabled = $('save').disabled = $('remove').disabled = value
   if (!value) {

@@ -40,3 +40,29 @@ summary,a{cursor:pointer;color:#006654;font-weight:600}
 #keyForm button{width:auto;padding:9px 16px}
 .notice{font-size:13px;margin:12px 0}
 #drop:has(:disabled){opacity:.55}
+nav,.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+nav{padding:4px;background:#e4efeb;border-radius:15px}
+nav button{padding:10px}
+nav [aria-pressed=false]{background:transparent;color:#006654}
+details{margin-bottom:18px}
+#reply label{padding:0;border:none;background:none;text-align:left;margin:0 0 7px;color:#16352f;cursor:auto}
+#reply label:focus-within{outline:none}
+#reply .confirm{margin:12px 0;cursor:pointer}
+textarea,select{display:block;font:inherit;width:100%;padding:10px;border:1px solid #86ada5;border-radius:9px;background:white;color:inherit}
+textarea{resize:vertical}
+.choices{grid-template-columns:3fr 2fr;margin-top:16px}
+#reply .row{font-size:14px;margin-top:5px}
+#arabic{text-align:left}
+#count{white-space:nowrap;font-size:12px}
+#feedback{margin:10px 0 0;font-size:14px;overflow-wrap:anywhere}
+#feedback:empty{display:none}
+#preview{margin-top:14px}
+audio{width:100%;margin:12px 0}
+#reply button:disabled{cursor:default}
+#micStatus{font-size:14px;font-weight:600;margin:10px 0;overflow-wrap:anywhere}
+#micStatus:empty{display:none}
+#playMic{margin-top:10px}
+#micRoute{font-weight:600;font-size:14px;margin:6px 0}
+#micRoute.ready{color:#006654;background:#e4efeb;border-radius:8px;padding:10px}
+#playMic:disabled{cursor:default}
+#switchMic{margin:10px 0}
